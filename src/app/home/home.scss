@@ -971,6 +971,83 @@ p {
   }
 }
 
+.experience-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.95rem;
+
+  .exp-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid rgba(15, 118, 110, 0.2);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--teal);
+    font-size: 0.8rem;
+    font-weight: 850;
+    text-decoration: none;
+    transition:
+      transform 160ms ease,
+      background 160ms ease,
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+
+    svg {
+      width: 0.95rem;
+      height: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      background: #ffffff;
+      border-color: var(--teal);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.15);
+    }
+
+    &.exp-link-linkedin {
+      color: #0a66c2;
+      border-color: rgba(10, 102, 194, 0.25);
+      background: rgba(10, 102, 194, 0.05);
+
+      &:hover {
+        background: rgba(10, 102, 194, 0.12);
+        border-color: #0a66c2;
+      }
+
+      &.exp-link-placeholder {
+        opacity: 0.85;
+        border-style: dashed;
+      }
+    }
+
+    &.exp-link-instagram {
+      color: #e1306c;
+      border-color: rgba(225, 48, 108, 0.25);
+      background: rgba(225, 48, 108, 0.05);
+
+      &:hover {
+        background: rgba(225, 48, 108, 0.12);
+        border-color: #e1306c;
+      }
+    }
+
+    &.exp-link-website {
+      color: var(--teal);
+      border-color: rgba(15, 118, 110, 0.25);
+      background: rgba(15, 118, 110, 0.05);
+
+      &:hover {
+        background: rgba(15, 118, 110, 0.12);
+        border-color: var(--teal);
+      }
+    }
+  }
+}
+
 .timeline-date {
   display: inline-block;
   padding-left: 1.25rem;
@@ -1321,6 +1398,14 @@ p {
   color: var(--muted);
   font-size: 0.92rem;
   font-weight: 750;
+}
+
+.pro-description {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--charcoal);
+  font-size: 0.92rem;
+  line-height: 1.55;
 }
 
 .pro-divider {

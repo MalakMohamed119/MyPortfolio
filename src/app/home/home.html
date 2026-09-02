@@ -187,41 +187,66 @@
   </div>
 
   <div class="timeline-grid">
-    <article class="timeline-item single-experience-card">
-      <div>
-        <span class="experience-type">{{ t().work }}</span>
-        <span class="timeline-date">{{ t().presentDate }}</span>
-        <h3>{{ t().instructor }}</h3>
-        <p class="muted">{{ t().instructorPlace }}</p>
-        <p>
-          {{ t().instructorText }}
-        </p>
-      </div>
+    @for (exp of workExperiences(); track exp.company + exp.role; let i = $index) {
+      <article class="timeline-item single-experience-card" data-aos="fade-up" [attr.data-aos-delay]="i * 80">
+        <div>
+          <div class="experience-header">
+            <span class="experience-type">{{ exp.type }}</span>
+            <span class="timeline-date">{{ exp.date }}</span>
+          </div>
 
-      <div class="experience-summary" [attr.aria-label]="t().experienceFocus">
-        <span>{{ t().teaching }}</span>
-        <span>{{ t().kidsCoding }}</span>
-        <span>{{ t().projectLearning }}</span>
-      </div>
-    </article>
+          <h3>{{ exp.role }}</h3>
+          <p class="muted company-name">{{ exp.place }}</p>
+          <p class="experience-desc">{{ exp.description }}</p>
 
-    <article class="timeline-item training-experience-card">
-      <span class="experience-type">{{ t().course }}</span>
-      <span class="timeline-date">{{ t().meanDate }}</span>
-      <h3>{{ t().meanTitle }}</h3>
-      <p class="muted">Information Technology Institute (ITI)</p>
-      <p>{{ t().meanText }}</p>
-    </article>
+          @if (exp.websiteUrl || exp.linkedinUrl || exp.instagramUrl || exp.hasLinkedinPlaceholder) {
+            <div class="experience-links">
+              @if (exp.websiteUrl) {
+                <a [href]="exp.websiteUrl" target="_blank" rel="noopener" class="exp-link exp-link-website" title="Website">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10z"></path>
+                  </svg>
+                  <span>Website</span>
+                </a>
+              }
 
-    <article class="timeline-item training-experience-card">
-      <span class="experience-type">{{ t().course }}</span>
-      <span class="timeline-date">{{ t().routeDate }}</span>
-      <h3>{{ t().routeTitle }}</h3>
-      <p class="muted">Route Academy</p>
-      <p>
-        {{ t().routeText }}
-      </p>
-    </article>
+              @if (exp.linkedinUrl) {
+                <a [href]="exp.linkedinUrl" target="_blank" rel="noopener" class="exp-link exp-link-linkedin" title="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0ZM.5 8.5h4v15h-4v-15Zm8 0h3.82v2.05h.05c.53-1 1.83-2.35 3.77-2.35 4.03 0 4.77 2.65 4.77 6.1v9.2h-4v-8.15c0-1.94-.03-4.44-2.7-4.44-2.7 0-3.11 2.11-3.11 4.3v8.29h-4V8.5Z" />
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+              } @else if (exp.hasLinkedinPlaceholder) {
+                <a [href]="exp.websiteUrl || '#'" target="_blank" rel="noopener" class="exp-link exp-link-linkedin exp-link-placeholder" title="LinkedIn Page Slot">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0ZM.5 8.5h4v15h-4v-15Zm8 0h3.82v2.05h.05c.53-1 1.83-2.35 3.77-2.35 4.03 0 4.77 2.65 4.77 6.1v9.2h-4v-8.15c0-1.94-.03-4.44-2.7-4.44-2.7 0-3.11 2.11-3.11 4.3v8.29h-4V8.5Z" />
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+              }
+
+              @if (exp.instagramUrl) {
+                <a [href]="exp.instagramUrl" target="_blank" rel="noopener" class="exp-link exp-link-instagram" title="Instagram">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  </svg>
+                  <span>Instagram</span>
+                </a>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="experience-summary" [attr.aria-label]="t().experienceFocus">
+          @for (tag of exp.focus; track tag) {
+            <span>{{ tag }}</span>
+          }
+        </div>
+      </article>
+    }
   </div>
 </section>
 
@@ -292,6 +317,18 @@
   <div class="section-heading">
     <p class="eyebrow">{{ t().certificatesEyebrow }}</p>
     <h2>{{ t().certificatesTitle }}</h2>
+  </div>
+
+  <div class="courses-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
+    @for (course of courses(); track course.title; let i = $index) {
+      <article class="timeline-item training-experience-card" data-aos="fade-up" [attr.data-aos-delay]="i * 80">
+        <span class="experience-type">{{ course.badge }}</span>
+        <span class="timeline-date">{{ course.date }}</span>
+        <h3>{{ course.title }}</h3>
+        <p class="muted">{{ course.issuer }}</p>
+        <p>{{ course.description }}</p>
+      </article>
+    }
   </div>
 
   <div class="cert-grid" [attr.aria-label]="t().certificatesAria">
@@ -373,6 +410,10 @@
             <span>{{ cert.year }}</span>
           </div>
         </div>
+
+        @if (cert.description) {
+          <p class="pro-description">{{ cert.description }}</p>
+        }
 
         <div class="pro-divider" aria-hidden="true"></div>
 

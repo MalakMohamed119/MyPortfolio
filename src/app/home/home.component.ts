@@ -11,11 +11,35 @@ interface SkillGroup {
   skills: string[];
 }
 
+export interface WorkExperience {
+  role: string;
+  company: string;
+  type: string;
+  date: string;
+  place: string;
+  description: string;
+  focus: string[];
+  websiteUrl?: string;
+  linkedinUrl?: string;
+  instagramUrl?: string;
+  hasLinkedinPlaceholder?: boolean;
+}
+
+export interface CourseItem {
+  title: string;
+  issuer: string;
+  date: string;
+  description: string;
+  badge: string;
+  skills: string[];
+}
+
 type Certificate = {
   title: string;
   imageSrc: string;
   issuer: string;
   year: string;
+  description?: string;
   skills?: string[];
 };
 
@@ -54,10 +78,10 @@ export class HomeComponent implements AfterViewInit {
   readonly copy = {
     en: {
       name: 'Malak Mohamed Mostafa',
-      heroAvailable: 'Available for Angular frontend roles',
-      heroEyebrow: 'Software Engineer & Front-End Developer',
-      heroTitle: 'I build Angular interfaces that feel fast, sharp, and trusted.',
-      heroIntro: 'I am Malak Mohamed Mostafa, a software engineer and frontend developer turning product ideas into polished, responsive, API-driven web experiences with strong component architecture.',
+      heroAvailable: 'Available for Software Engineering & Web Development roles',
+      heroEyebrow: 'Software Engineer & CEO at MMM Software Solutions',
+      heroTitle: 'I build software systems & web applications that feel fast, sharp, and trusted.',
+      heroIntro: 'I am Malak Mohamed Mostafa, Software Engineer at Infinity Tecs Solution and CEO of MMM Software Solutions. I engineer scalable web applications, high-performance software systems, and custom digital products.',
       viewWork: 'Projects',
       downloadCv: 'Download CV',
       socials: 'Social profiles',
@@ -65,23 +89,23 @@ export class HomeComponent implements AfterViewInit {
       githubProfile: 'GitHub profile',
       linkedinProfile: 'LinkedIn profile',
       core: 'Core',
-      coreValue: 'Angular, TypeScript, RxJS',
+      coreValue: 'Software Engineering, TypeScript, Web Systems',
       focus: 'Focus',
-      focusValue: 'Responsive product UI',
+      focusValue: 'Scalable Systems & Responsive Web Apps',
       strength: 'Strength',
-      strengthValue: 'API-driven frontend flows',
+      strengthValue: 'Software Architecture & API Integration',
       profile: 'Profile summary',
-      badgeRole: 'Angular Developer',
-      contactRole: 'Software Engineer & Front-End Developer',
+      badgeRole: 'Software Engineer',
+      contactRole: 'Software Engineer & CEO at MMM Software Solutions',
       completedProjects: 'completed projects',
       proofCertificates: 'certificates',
       proofGraduate: 'graduated software engineer',
       proofLocation: 'Cairo',
-      proofCairo: 'open to frontend work',
+      proofCairo: 'open to software engineering work',
       aboutEyebrow: 'About',
-      aboutTitle: 'Frontend developer focused on Angular interfaces.',
-      aboutP1: 'I care about the full interface: the data flow behind it, the accessibility around it, the responsive behavior under pressure, and the tiny transitions that make it feel alive.',
-      aboutP2: 'My strongest work combines Angular, TypeScript, SCSS, API integration, and practical UI judgment. I am building a portfolio that proves I can think, design, debug, and ship.',
+      aboutTitle: 'Software Engineer focused on scalable web systems & modern architecture.',
+      aboutP1: 'I care about full-stack product architecture: clean data flows behind the scenes, high-performance APIs, accessibility, responsive behavior under pressure, and micro-interactions.',
+      aboutP2: 'My work combines software engineering principles, TypeScript, JavaScript, API integration, and practical design judgment to deliver clean, maintainable, and production-ready systems.',
       strengthsAria: 'Professional strengths',
       productInstinct: 'Product Instinct',
       productInstinctText: 'I shape interfaces around clarity, hierarchy, and useful user flow.',
@@ -145,10 +169,10 @@ export class HomeComponent implements AfterViewInit {
     },
     ar: {
       name: 'ملك محمد مصطفى',
-      heroAvailable: 'متاحة لفرص عمل في واجهات Angular',
-      heroEyebrow: 'مهندسة برمجيات ومطورة واجهات أمامية',
-      heroTitle: 'أصمم واجهات Angular بسيطة، أنيقة، وسهلة الاستخدام.',
-      heroIntro: 'أنا ملك محمد مصطفى، مهندسة برمجيات ومطورة واجهات أمامية أساعد في تحويل أفكار المنتجات إلى تجارب ويب متجاوبة، منظمة، ومتصلة بالـ APIs بكود قابل للتطوير.',
+      heroAvailable: 'متاحة لفرص عمل في هندسة البرمجيات وتطوير الويب',
+      heroEyebrow: 'مهندسة برمجيات والرئيس التنفيذي لـ MMM Software Solutions',
+      heroTitle: 'أصمم أنظمة برمجية وتطبيقات ويب متطورة، أنيقة، وسهلة الاستخدام.',
+      heroIntro: 'أنا ملك محمد مصطفى، مهندسة برمجيات بشركة Infinity Tecs Solution والرئيس التنفيذي لشركة MMM Software Solutions. أُبني تطبيقات ويب متميزة وأنظمة برمجية متكاملة بكود قابل للتطوير.',
       viewWork: 'المشاريع',
       downloadCv: 'تحميل السيرة الذاتية',
       socials: 'حسابات التواصل',
@@ -156,23 +180,23 @@ export class HomeComponent implements AfterViewInit {
       githubProfile: 'حساب GitHub',
       linkedinProfile: 'حساب LinkedIn',
       core: 'الأساس',
-      coreValue: 'Angular, TypeScript, RxJS',
+      coreValue: 'هندسة البرمجيات، TypeScript، أنظمة الويب',
       focus: 'أهتم بـ',
-      focusValue: 'واجهات سهلة ومتجاوبة',
+      focusValue: 'أنظمة ويب متكاملة وتطبيقات متجاوبة',
       strength: 'أتميز بـ',
-      strengthValue: 'ربط البيانات والـ APIs',
+      strengthValue: 'معمارية البرمجيات وربط الـ APIs',
       profile: 'ملخص الملف الشخصي',
-      badgeRole: 'مطورة Angular',
-      contactRole: 'مهندسة برمجيات ومطورة واجهات أمامية',
+      badgeRole: 'مهندسة برمجيات',
+      contactRole: 'مهندسة برمجيات | CEO لـ MMM Software Solutions',
       completedProjects: 'مشاريع مكتملة',
       proofCertificates: 'شهادات',
       proofGraduate: 'خريجة هندسة برمجيات',
       proofLocation: 'القاهرة',
-      proofCairo: 'متاحة لفرص تطوير الواجهات',
+      proofCairo: 'متاحة لفرص هندسة البرمجيات',
       aboutEyebrow: 'نبذة',
-      aboutTitle: 'مطورة واجهات أمامية متخصصة في بناء واجهات Angular.',
-      aboutP1: 'أهتم بتجربة المستخدم كاملة: تدفق البيانات، سهولة الوصول، الاستجابة على مختلف الشاشات، والتفاصيل الصغيرة التي تجعل الواجهة مريحة في الاستخدام.',
-      aboutP2: 'أقوى شغلي يجمع بين Angular وTypeScript وSCSS وربط الـ APIs مع حس عملي في ترتيب الواجهة وتبسيطها. أركز على كتابة كود منظم وتسليم تجربة متقنة.',
+      aboutTitle: 'مهندسة برمجيات متخصصة في بناء وتطوير أنظمة الويب الحديثة.',
+      aboutP1: 'أهتم بمعمارية النظام وتجربة الاستخدام كاملة: تدفق البيانات الخلفي، استجابة الـ APIs، سهولة الوصول، والتفاعل السلس الذي يضمن بناء أنظمة موثوقة.',
+      aboutP2: 'يجمع عملي بين مبادئ هندسة البرمجيات، TypeScript، الواجهات المتقدمة، وربط الـ APIs مع حس عملي في تنظيم الكود وتطبيق أفضل المعايير المعمارية.',
       strengthsAria: 'نقاط القوة المهنية',
       productInstinct: 'فهم تجربة المستخدم',
       productInstinctText: 'أرتب الواجهة حول الوضوح، الأولويات، وتجربة استخدام مفهومة.',
@@ -258,6 +282,74 @@ export class HomeComponent implements AfterViewInit {
     return this.number(value.toString().padStart(2, '0'));
   }
 
+  readonly workExperiences = computed<WorkExperience[]>(() => this.language() === 'ar' ? [
+    {
+      role: 'مهندسة برمجيات (Software Engineer)',
+      company: 'Infinity Tecs Solution',
+      type: 'دوام كامل | On-site',
+      date: 'أغسطس ٢٠٢٦ - حتى الآن',
+      place: 'Infinity Tecs Solution | دوام كامل | في مقر الشركة (On-site)',
+      description: 'تطوير وبناء تطبيقات أنظمة برمجية متكاملة من مقر الشركة، وتطبيق أفضل معايير هندسة البرمجيات وبناء واجهات متجاوبة وربط الـ APIs بكفاءة عالية.',
+      focus: ['هندسة البرمجيات', 'دوام كامل', 'في مقر الشركة', 'ربط الـ APIs'],
+      linkedinUrl: 'https://www.linkedin.com/company/infinity-tecs/posts/?feedView=all',
+    },
+    {
+      role: 'الرئيس التنفيذي | CEO',
+      company: 'MMM Software Solutions',
+      type: 'قيادة وتطوير برمجيات',
+      date: 'يونيو ٢٠٢٦ - حتى الآن',
+      place: 'MMM Software Solutions | شركة حلول برمجية',
+      description: 'إدارة وتوجيه MMM Software Solutions، وقيادة تطوير الأنظمة والمشاريع البرمجية، وبناء واجهات ويب مخصصة وتطبيقات متكاملة عالية الكفاءة.',
+      focus: ['إدارة تقنية', 'معمارية البرمجيات', 'تطوير الويب'],
+      websiteUrl: 'https://mmm-software-solutions.vercel.app',
+      instagramUrl: 'https://www.instagram.com/mmm_software_solutions/?hl=en',
+      linkedinUrl: '',
+      hasLinkedinPlaceholder: true,
+    },
+    {
+      role: 'مدربة برمجة للأطفال',
+      company: '3C - Creative Children Community',
+      type: 'دوام جزئي | Part-time',
+      date: 'أكتوبر ٢٠٢٤ - حتى الآن',
+      place: '3C - Creative Children Community | القاهرة، مصر',
+      description: 'أدرّس Scratch وPython وHTML وCSS وApp Inventor بأسلوب تفاعلي يعتمد على المشاريع، مع متابعة فردية تساعد الطلاب على الفهم والتطبيق.',
+      focus: ['تدريس', 'برمجة للأطفال', 'تعلم قائم على المشاريع'],
+    },
+  ] : [
+    {
+      role: 'Software Engineer',
+      company: 'Infinity Tecs Solution',
+      type: 'Full-time | On-site',
+      date: 'Aug 2026 - Present',
+      place: 'Infinity Tecs Solution | Full-time | On-site',
+      description: 'Developing and maintaining scalable software applications on-site, implementing clean component architecture, backend API integration, and user-focused interfaces.',
+      focus: ['Software Engineering', 'Full-time', 'On-site', 'API Integration'],
+      linkedinUrl: 'https://www.linkedin.com/company/infinity-tecs/posts/?feedView=all',
+    },
+    {
+      role: 'CEO & Founder',
+      company: 'MMM Software Solutions',
+      type: 'Leadership & Engineering',
+      date: 'June 2026 - Present',
+      place: 'MMM Software Solutions | Software Solutions Agency',
+      description: 'Leading MMM Software Solutions as CEO, steering project execution, software architecture, product development, and delivery of custom web platforms.',
+      focus: ['Leadership', 'Software Architecture', 'Web Development'],
+      websiteUrl: 'https://mmm-software-solutions.vercel.app',
+      instagramUrl: 'https://www.instagram.com/mmm_software_solutions/?hl=en',
+      linkedinUrl: '',
+      hasLinkedinPlaceholder: true,
+    },
+    {
+      role: 'Programming Instructor',
+      company: '3C - Creative Children Community',
+      type: 'Part-time',
+      date: 'Oct 2024 - Present',
+      place: '3C - Creative Children Community | Cairo, Egypt',
+      description: 'Teach Scratch, Python, HTML, CSS, and App Inventor through interactive lessons, project-based learning, and personalized student support.',
+      focus: ['Teaching', 'Kids Coding', 'Project-based learning'],
+    },
+  ]);
+
   readonly skillGroups = computed<SkillGroup[]>(() => this.language() === 'ar' ? [
     { title: 'هندسة الواجهات', description: 'بناء واجهات قابلة للتوسع بمكونات منظمة وتدفقات واضحة.', skills: ['Angular', 'TypeScript', 'JavaScript ES6+', 'RxJS', 'HTML5', 'SCSS'] },
     { title: 'تصميم واجهات المنتجات', description: 'تحويل هدف المنتج إلى تجربة متجاوبة، سهلة الوصول، ومرتبة بصريًا.', skills: ['Responsive UI', 'Accessibility', 'UI Layout', 'Design Systems', 'Bootstrap 5', 'Tailwind CSS'] },
@@ -275,13 +367,15 @@ export class HomeComponent implements AfterViewInit {
       title: 'تدريب MEAN Stack',
       issuer: 'معهد تكنولوجيا المعلومات (ITI)',
       year: 'أغسطس ٢٠٢٥',
+      description: 'أكملت تدريب MEAN Stack ركز على بناء تطبيقات باستخدام Angular وTypeScript وMongoDB.',
       imageSrc: 'Screenshot 2026-05-20 185157.png',
       skills: ['Angular', 'TypeScript', 'MongoDB'],
     },
     {
       title: 'شهادة تطوير الواجهات الأمامية',
       issuer: 'Route Academy',
-      year: 'سبتمبر ٢٠٢٥',
+      year: 'مارس ٢٠٢٥ - سبتمبر ٢٠٢٥',
+      description: 'أكملت تدريبًا منظمًا في تطوير الواجهات الأمامية شمل Angular وJavaScript وTypeScript وSASS وBootstrap وTailwind وربط الـ APIs وGit والاستضافة والتعامل مع العمليات غير المتزامنة.',
       imageSrc: 'Screenshot 2026-05-20 184836.png',
       skills: [
         'HTML 5', 'CSS3', 'SASS', 'Bootstrap 5', 'Tailwind 4', 'Web Accessibility', 'JavaScript',
@@ -293,6 +387,7 @@ export class HomeComponent implements AfterViewInit {
       title: 'تطوير الواجهات الأمامية',
       issuer: 'Minders',
       year: 'سبتمبر ٢٠٢٣',
+      description: 'ورشة تدريبية وتطبيقية على أساسيات تطوير صفحات وتطبيقات الويب.',
       imageSrc: 'Screenshot 2026-05-20 185110.jpg',
       skills: ['HTML5', 'CSS', 'JavaScript'],
     },
@@ -321,6 +416,42 @@ export class HomeComponent implements AfterViewInit {
       year: 'Sep 2023',
       imageSrc: 'Screenshot 2026-05-20 185110.jpg',
       skills: ['HTML5', 'CSS', 'JavaScript'],
+    },
+  ]);
+
+  readonly courses = computed<CourseItem[]>(() => this.language() === 'ar' ? [
+    {
+      title: 'تطوير MEAN Stack',
+      issuer: 'معهد تكنولوجيا المعلومات (ITI)',
+      date: 'أغسطس ٢٠٢٥',
+      description: 'أكملت تدريب MEAN Stack ركز على بناء تطبيقات باستخدام Angular وTypeScript وMongoDB.',
+      badge: 'تدريب',
+      skills: ['Angular', 'TypeScript', 'MongoDB'],
+    },
+    {
+      title: 'تدريب تطوير الواجهات الأمامية',
+      issuer: 'Route Academy',
+      date: 'مارس ٢٠٢٥ - سبتمبر ٢٠٢٥',
+      description: 'أكملت تدريبًا منظمًا في تطوير الواجهات الأمامية شمل Angular وJavaScript وTypeScript وSASS وBootstrap وTailwind وربط الـ APIs وGit والاستضافة والتعامل مع العمليات غير المتزامنة.',
+      badge: 'تدريب',
+      skills: ['Angular', 'JavaScript', 'TypeScript', 'SASS', 'Bootstrap', 'Tailwind', 'APIs', 'Git'],
+    },
+  ] : [
+    {
+      title: 'MEAN Stack Development',
+      issuer: 'Information Technology Institute (ITI)',
+      date: 'Aug 2025',
+      description: 'Completed a MEAN Stack course focused on Angular, TypeScript, and MongoDB.',
+      badge: 'Course',
+      skills: ['Angular', 'TypeScript', 'MongoDB'],
+    },
+    {
+      title: 'Front-End Development Course',
+      issuer: 'Route Academy',
+      date: 'Mar 2025 - Sep 2025',
+      description: 'Completed structured frontend training covering Angular, JavaScript, TypeScript, SASS, Bootstrap, Tailwind, APIs, Git, hosting, and async workflows.',
+      badge: 'Course',
+      skills: ['Angular', 'JavaScript', 'TypeScript', 'SASS', 'Bootstrap', 'Tailwind', 'APIs', 'Git'],
     },
   ]);
 
