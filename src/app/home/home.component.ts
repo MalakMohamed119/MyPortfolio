@@ -291,6 +291,7 @@ export class HomeComponent implements AfterViewInit {
       place: 'Infinity Tecs Solution | دوام كامل | في مقر الشركة (On-site)',
       description: 'تطوير وبناء تطبيقات أنظمة برمجية متكاملة من مقر الشركة، وتطبيق أفضل معايير هندسة البرمجيات وبناء واجهات متجاوبة وربط الـ APIs بكفاءة عالية.',
       focus: ['هندسة البرمجيات', 'دوام كامل', 'في مقر الشركة', 'ربط الـ APIs'],
+      websiteUrl: 'https://infinitytecs.com/',
       linkedinUrl: 'https://www.linkedin.com/company/infinity-tecs/posts/?feedView=all',
     },
     {
@@ -313,6 +314,7 @@ export class HomeComponent implements AfterViewInit {
       place: '3C - Creative Children Community | القاهرة، مصر',
       description: 'أدرّس Scratch وPython وHTML وCSS وApp Inventor بأسلوب تفاعلي يعتمد على المشاريع، مع متابعة فردية تساعد الطلاب على الفهم والتطبيق.',
       focus: ['تدريس', 'برمجة للأطفال', 'تعلم قائم على المشاريع'],
+      linkedinUrl: 'https://www.linkedin.com/company/3c-creative-children-community/posts/?feedView=all',
     },
   ] : [
     {
@@ -323,6 +325,7 @@ export class HomeComponent implements AfterViewInit {
       place: 'Infinity Tecs Solution | Full-time | On-site',
       description: 'Developing and maintaining scalable software applications on-site, implementing clean component architecture, backend API integration, and user-focused interfaces.',
       focus: ['Software Engineering', 'Full-time', 'On-site', 'API Integration'],
+      websiteUrl: 'https://infinitytecs.com/',
       linkedinUrl: 'https://www.linkedin.com/company/infinity-tecs/posts/?feedView=all',
     },
     {
@@ -345,6 +348,7 @@ export class HomeComponent implements AfterViewInit {
       place: '3C - Creative Children Community | Cairo, Egypt',
       description: 'Teach Scratch, Python, HTML, CSS, and App Inventor through interactive lessons, project-based learning, and personalized student support.',
       focus: ['Teaching', 'Kids Coding', 'Project-based learning'],
+      linkedinUrl: 'https://www.linkedin.com/company/3c-creative-children-community/posts/?feedView=all',
     },
   ]);
 
