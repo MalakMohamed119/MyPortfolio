@@ -303,8 +303,7 @@ export class HomeComponent implements AfterViewInit {
       focus: ['إدارة تقنية', 'معمارية البرمجيات', 'تطوير الويب'],
       websiteUrl: 'https://mmm-software-solutions.vercel.app',
       instagramUrl: 'https://www.instagram.com/mmm_software_solutions/?hl=en',
-      linkedinUrl: '',
-      hasLinkedinPlaceholder: true,
+      linkedinUrl: 'https://www.linkedin.com/company/mmm-software-solutions',
     },
     {
       role: 'مدربة برمجة للأطفال',
@@ -336,8 +335,7 @@ export class HomeComponent implements AfterViewInit {
       focus: ['Leadership', 'Software Architecture', 'Web Development'],
       websiteUrl: 'https://mmm-software-solutions.vercel.app',
       instagramUrl: 'https://www.instagram.com/mmm_software_solutions/?hl=en',
-      linkedinUrl: '',
-      hasLinkedinPlaceholder: true,
+      linkedinUrl: 'https://www.linkedin.com/company/mmm-software-solutions',
     },
     {
       role: 'Programming Instructor',

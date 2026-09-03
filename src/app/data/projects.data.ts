@@ -4,10 +4,10 @@ import type { Project } from '../models/project.model';
 export const PROJECTS_BY_LANGUAGE = {
   ar: [
     { title: 'LoCum', type: 'منصة عمل حر في المجال الصحي', category: 'Angular', description: 'منصة متجاوبة تساعد دور الرعاية والمنشآت التمريضية على طلب مساعدين مؤهلين من خلال واجهة Angular نظيفة وقابلة للتوسع.', stack: ['Angular', 'TypeScript', 'SCSS', 'API Integration'], link: 'https://lo-cum.vercel.app/', featured: true },
-    { title: 'EvoShop', type: 'مشروع تدريبي من Route Academy', category: 'Angular', description: 'تجربة متجر إلكتروني متكاملة تشمل تسجيل الدخول، إدارة السلة، عرض بيانات ديناميكية من API، ومحاكاة عملية الدفع.', stack: ['Angular', 'TypeScript', 'RxJS', 'Tailwind CSS'], link: 'https://e-commerce-five-kappa-11.vercel.app' },
     { title: 'Student Management System', type: 'نظام إدارة طلاب للعمل الحر', category: 'Angular', description: 'نظام للمدرسين يتابع الحضور والغياب والدرجات وإدارة الطلاب مع واجهة إدارة أنيقة.', stack: ['Angular', 'TypeScript', 'SCSS', 'Frontend'], link: 'https://e-student-management-system.vercel.app/' },
-    { title: 'Q&A Platform', type: 'مشروع مراجعة شخصي', category: 'JavaScript', description: 'منصة أسئلة وأجوبة مبنية بـ JavaScript للتدريب والمراجعة على Angular وموضوعات الواجهات الأمامية من خلال أسئلة منظمة حسب الموضوع.', stack: ['JavaScript', 'HTML5', 'CSS3', 'Frontend'], link: 'https://q-a-omega.vercel.app/' },
     { title: 'MedGuid', type: 'مشروع التخرج', category: 'Angular', description: 'منصة رعاية صحية شاملة تربط المرضى والأطباء والإدارة بتجربة رقمية متكاملة، مع مساعد صحي ذكي للحجز والسجلات الطبية ولوحات تحكم حسب الدور.', stack: ['Angular', 'TypeScript', 'SSR', 'SCSS', 'API Integration'], link: 'https://medical-finalproject.vercel.app' },
+    { title: 'EvoShop', type: 'مشروع تدريبي من Route Academy', category: 'Angular', description: 'تجربة متجر إلكتروني متكاملة تشمل تسجيل الدخول، إدارة السلة، عرض بيانات ديناميكية من API، ومحاكاة عملية الدفع.', stack: ['Angular', 'TypeScript', 'RxJS', 'Tailwind CSS'], link: 'https://e-commerce-five-kappa-11.vercel.app' },
+    { title: 'Q&A Platform', type: 'مشروع مراجعة شخصي', category: 'JavaScript', description: 'منصة أسئلة وأجوبة مبنية بـ JavaScript للتدريب والمراجعة على Angular وموضوعات الواجهات الأمامية من خلال أسئلة منظمة حسب الموضوع.', stack: ['JavaScript', 'HTML5', 'CSS3', 'Frontend'], link: 'https://q-a-omega.vercel.app/' },
     { title: 'Movie Night', type: 'مشروع تدريبي في ITI', category: 'Angular', description: 'تطبيق لاكتشاف الأفلام يعتمد على APIs خارجية، مع عرض واضح لحالة التحميل وتصميم Bootstrap متجاوب.', stack: ['Angular', 'TypeScript', 'Bootstrap', 'API Integration'], link: 'https://movie-night-seven.vercel.app' },
     { title: 'Weather App', type: 'مشروع تدريبي من Route Academy', category: 'JavaScript', description: 'تطبيق طقس تفاعلي يجلب تحديثات الطقس الحية ويعرضها حسب بيانات الموقع.', stack: ['JavaScript', 'Bootstrap', 'Async API'], link: 'https://weather-app-nine-sand-74.vercel.app/' },
     { title: 'Bookmark App', type: 'مشروع تدريبي من Route Academy', category: 'JavaScript', description: 'تطبيق لإدارة الروابط يتيح الحفظ، التحقق، الفهرسة، والتعديل باستخدام التخزين المحلي.', stack: ['JavaScript', 'CRUD', 'Bootstrap'], link: 'https://malakmohamed119.github.io/Bookmark/' },
@@ -35,6 +35,14 @@ export const PROJECTS_BY_LANGUAGE = {
       link: 'https://e-student-management-system.vercel.app/',
     },
     {
+      title: 'MedGuid',
+      type: 'Final graduation project',
+      category: 'Angular',
+      description: 'Healthcare platform connecting patients, doctors, and administrators with appointment booking, medical records, and role-based dashboards, enhanced by an integrated AI Health Assistant.',
+      stack: ['Angular', 'TypeScript', 'SSR', 'SCSS', 'API Integration'],
+      link: 'https://medical-finalproject.vercel.app',
+    },
+    {
       title: 'EvoShop',
       type: 'Route Academy course project',
       category: 'Angular',
@@ -49,14 +57,6 @@ export const PROJECTS_BY_LANGUAGE = {
       description: 'Self-built Q&A review app in JavaScript for practicing and revising Angular and frontend topics through focused topic-based questions.',
       stack: ['JavaScript', 'HTML5', 'CSS3', 'Frontend'],
       link: 'https://q-a-omega.vercel.app/',
-    },
-    {
-      title: 'MedGuid',
-      type: 'Final graduation project',
-      category: 'Angular',
-      description: 'Healthcare platform connecting patients, doctors, and administrators with appointment booking, medical records, and role-based dashboards, enhanced by an integrated AI Health Assistant.',
-      stack: ['Angular', 'TypeScript', 'SSR', 'SCSS', 'API Integration'],
-      link: 'https://medical-finalproject.vercel.app',
     },
     {
       title: 'Movie Night',
